@@ -482,7 +482,7 @@ button.pc-btn{border:0;font-family:inherit;cursor:pointer}
 .hero-img img.slide.is-active{opacity:1}
 .hero-img img.slide:not(.bg).is-active{animation:settle 6s var(--ease) both}
 .hero-img.dragging{cursor:grabbing}
-.hero-ctrl{position:absolute;z-index:5;left:50%;bottom:26px;margin-left:120px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:100px;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 12px rgba(0,0,0,.25);animation:fadeIn .9s ease .9s backwards}
+.hero-ctrl{position:absolute;z-index:5;left:50%;bottom:26px;margin-left:0;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:100px;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 12px rgba(0,0,0,.25);animation:fadeIn .9s ease .9s backwards}
 .hc-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:background .25s,transform .25s var(--ease)}
 .hc-btn svg{width:20px;height:20px}
 .hc-btn:hover{background:rgba(255,255,255,.25);transform:scale(1.08)}
@@ -492,9 +492,8 @@ button.pc-btn{border:0;font-family:inherit;cursor:pointer}
 .hc-dot::before{content:"";width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .4s var(--ease),background .3s}
 .hc-dot:hover::before{background:#fff}
 .hc-dot[aria-current="true"]::before{width:26px;background:#fff}
-@media (max-width:1100px){.hero-ctrl{margin-left:0;left:44%}}
 @media (max-width:760px){
-  .hero-ctrl{left:16px;right:auto;transform:none;margin:0;bottom:172px;padding:4px}
+  .hero-ctrl{bottom:172px;padding:4px}
   .hc-btn{width:32px;height:32px}.hc-dot{width:18px;height:18px}.hc-dot::before{width:7px;height:7px}.hc-dot[aria-current="true"]::before{width:20px}
 }
 @media (prefers-reduced-motion:reduce){.hero-img img.slide{transition:none!important}}
@@ -505,6 +504,7 @@ button.pc-btn{border:0;font-family:inherit;cursor:pointer}
 .back-ico{width:30px;height:30px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:0 0 30px;box-shadow:0 2px 6px rgba(0,116,211,.35);transition:background .3s,transform .3s var(--ease)}
 .back-ico svg{width:16px;height:16px}
 .back:hover .back-ico{background:var(--navy)}
+.ph-ico{width:24px;height:24px;margin-right:.5em;flex:0 0 24px}
 /* ===== Admin (login, control panel, add/edit) ===== */
 .admin-btn{order:5;margin-left:auto;margin-right:18px;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:1px solid #c4c4c4;border-radius:100px;background:#fff;color:var(--blue);font-size:14px;font-weight:600;transition:transform .3s var(--ease),border-color .25s,background .25s}
 .admin-btn:hover{border-color:var(--blue);background:#eef5fc;transform:translateY(-2px)}
@@ -1187,7 +1187,7 @@ function renderDetail(id){
           <div class="pc-price"><span class="pc-price-label">Starting price</span>${peso(a.price)} / <small>night</small></div>
           <div class="pc-rating">${a.rating.toFixed(1)}<div class="stars" aria-label="Rating ${a.rating} out of 5">${stars}</div></div>
         </div>
-        <button class="pc-btn" id="contactBtn" type="button" data-phone="${esc(a.phone)}" aria-label="Show and copy the owner's number"><span class="pc-label"><span class="am-ico" aria-hidden="true">📞</span>Contact now</span><span class="pc-num"></span><span class="pc-note" role="status"></span></button>
+        <button class="pc-btn" id="contactBtn" type="button" data-phone="${esc(a.phone)}" aria-label="Show and copy the owner's number"><span class="pc-label"><svg class="ph-ico" viewBox="0 0 24 24" fill="#0074d3" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Contact now</span><span class="pc-num"></span><span class="pc-note" role="status"></span></button>
         <a class="pc-btn" href="${esc(a.facebook)}" target="_blank" rel="noopener">${FB} Open Facebook</a>
       </aside>
     </div>
