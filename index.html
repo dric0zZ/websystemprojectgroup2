@@ -592,6 +592,33 @@ table.ad-table{width:100%;border-collapse:collapse;font-size:14px;min-width:860p
 @media (max-width:900px){.ad-stats{grid-template-columns:1fr 1fr}.ad-body{padding:30px 22px}.ad-h1{font-size:34px}}
 @media (max-width:760px){.admin-btn{order:0;margin-right:0;padding:0 14px}.menu-toggle{margin-left:8px}.ad-row2{grid-template-columns:1fr}.ad-card{padding:28px 22px 30px}.ad-bar{padding:14px 16px}}
 @media (max-width:520px){.ad-stats{grid-template-columns:1fr}.admin-btn span{display:none}.admin-btn{padding:0 12px}}
+
+/* ===== Phone & tablet fit ===== */
+/* tablet portrait (761-900px): use the hamburger menu so the nav never cramps */
+@media (min-width:761px) and (max-width:900px){
+  .menu-toggle{display:block;margin-left:8px;margin-right:12px}
+  .nav{display:none}.header-inner.open .nav{display:flex;flex-direction:column;gap:8px;width:100%;order:3}
+  .nav-indicator{display:none}
+  .nav a{max-width:none;width:100%;border-left:0;height:46px}
+  .nav a[aria-current="page"]{background:var(--blue);border-radius:100px}
+  .nav a::after{display:none}
+  .logo{flex:0 1 auto;padding-left:12px;justify-content:flex-start}.logo img{height:34px}
+  .header-inner{height:70px}.header-inner.open{height:auto;padding-bottom:14px;flex-wrap:wrap}
+  .admin-btn{order:0;margin-right:0;padding:0 14px}
+}
+/* listing cards: keep address and price from overlapping when the card gets narrower */
+@media (max-width:1300px){
+  .card{height:auto;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end}
+  .card-info{position:relative;height:auto;padding:14px 30px 78px}
+  .card-info h3{font-size:23px}
+}
+@media (max-width:520px){.card{min-height:440px}.card-info{padding:14px 30px 76px}.btn-view{right:14px}}
+/* slideshow controls on tablet/phone: centred just under the photo so they never cover the camera or the Know more card */
+@media (max-width:1100px){
+  .hero{margin-bottom:64px}
+  .hero-ctrl{bottom:-66px;left:50%;right:auto;margin:0;transform:translateX(-50%);background:var(--navy);box-shadow:0 4px 12px rgba(0,60,109,.3);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hero-ctrl .hc-btn:hover{background:rgba(255,255,255,.2)}
+}
 </style>
 </head>
 <body>
